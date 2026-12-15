@@ -28,9 +28,18 @@ I ran the audit prompt from the submission guidelines with Claude (Anthropic's A
 
 I repeated the checks on the final folder: no secrets or personal data in any file, no unwanted files, the .gitignore is suitable, the README has all 7 sections with the screenshot and the live-site link. No new issue.
 
+## Third check (after uploading to GitHub)
+
+I looked at the repository on GitHub and found problems with the upload itself:
+
+1. **Files in the wrong place.** The first time, the files landed at the root of the repository instead of inside the `books-to-scrape` folder, and the root README was replaced by this project's README. I deleted the six misplaced files and uploaded the unzipped folder again. It is now correctly at `books-to-scrape/`. The misplaced files had the same content as the final ones (no secrets), but they still exist in the Git history.
+2. **.gitignore missing.** The upload skipped it (files starting with a dot were not sent). I created it directly on GitHub with the same content.
+3. After these fixes, the folder on GitHub contains all expected files, and the README shows the screenshot and the live-site link.
+4. I tried the GitHub code search in the repository for secret-looking words. It returned no results, but GitHub said the repository was still being indexed, so this check is inconclusive and I did not rely on it.
+
 ## Remaining limitations / not verified
 
-- **Git:** this audit was run on a folder, so there was no Git history or list of tracked files to inspect. I will check the repository on GitHub after uploading.
+- **Git:** I did not run Git commands to inspect the full commit history or the list of tracked files; I checked the files visually on GitHub.
 - **Supabase:** the dashboard also showed an "API DISABLED" label next to the table. I could not explain it. The website does display all 100 books, so reading the data works.
 - **Colab Secrets:** I did not look at their values (and should not). I only confirmed that the script does not contain them.
 - **Other repository:** the live site is also published from a separate repository (`librairie`). I did not audit that repository's contents.
